@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CF Création — Menuiserie, pergolas &amp; terrasses sur mesure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --walnut:#3B2A1E;
+    --bg:#EFE6D8;
+    --bg-warm:#E7DAC4;
+    --line:#C9B896;
+    --ochre:#B5652B;
+    --ochre-dark:#8C4A1E;
+    --moss:#5C6B4F;
+    --ink:#241A12;
+    --paper:#FAF6EE;
+    --max:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; color:var(--walnut); line-height:1.08;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--ochre-dark);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--ochre-dark); display:inline-block;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(239,230,216,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    max-width:var(--max); margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    font-family:'Fraunces', serif; font-weight:600; font-size:21px;
+    color:var(--walnut); letter-spacing:.01em;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .logo span{
+    font-family:'Space Mono', monospace; font-size:11px; color:var(--ochre-dark);
+    letter-spacing:.08em; font-weight:400;
+  }
+  .navlinks{display:flex; gap:34px; font-size:14.5px; font-weight:500;}
+  .navlinks a{position:relative; padding:4px 0; color:var(--walnut);}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:1.5px;
+    background:var(--ochre); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    font-family:'Space Mono', monospace; font-size:12.5px; letter-spacing:.04em;
+    border:1px solid var(--walnut); padding:9px 18px; border-radius:2px;
+    transition:background .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{background:var(--walnut); color:var(--paper);}
+  .navlinks-mobile-toggle{display:none;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:96px 0 60px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 60px);
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:italic; color:var(--ochre);}
+  .hero p.lead{
+    font-size:17.5px; max-width:46ch; color:#463321; margin-bottom:32px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:36px;}
+  .btn{
+    font-family:'Space Mono', monospace; font-size:13px; letter-spacing:.03em;
+    padding:14px 24px; border-radius:2px; display:inline-flex; align-items:center; gap:10px;
+  }
+  .btn-primary{background:var(--ochre); color:var(--paper); transition:background .2s ease;}
+  .btn-primary:hover{background:var(--ochre-dark);}
+  .btn-ghost{border:1px solid var(--walnut); color:var(--walnut); transition:all .2s ease;}
+  .btn-ghost:hover{background:var(--walnut); color:var(--paper);}
+  .hero-stats{display:flex; gap:36px; padding-top:26px; border-top:1px solid var(--line);}
+  .hero-stats div{font-family:'Space Mono', monospace;}
+  .hero-stats b{display:block; font-family:'Fraunces', serif; font-size:26px; color:var(--walnut); font-weight:600;}
+  .hero-stats span{font-size:11.5px; color:#6b5a45; letter-spacing:.03em;}
+
+  .joint-figure{position:relative;}
+  .joint-caption{
+    font-family:'Space Mono', monospace; font-size:11.5px; color:#6b5a45;
+    text-align:center; margin-top:10px; letter-spacing:.04em;
+  }
+  #joint-svg .tenon{ transition: transform 1.6s cubic-bezier(.22,1,.36,1); }
+  #joint-svg .tenon{ transform: translate(0,-64px); }
+  #joint-svg.assembled .tenon{ transform: translate(0,0); }
+  #joint-svg .grainline{stroke:var(--line); stroke-width:1;}
+
+  /* ---------- MARQUEE / STRIP ---------- */
+  .strip{
+    background:var(--walnut); color:var(--bg-warm);
+    padding:14px 0; overflow:hidden; white-space:nowrap; border-bottom:1px solid var(--ochre-dark);
+  }
+  .strip-track{display:inline-flex; gap:48px; animation:scroll 28s linear infinite;}
+  .strip-track span{
+    font-family:'Space Mono', monospace; font-size:12.5px; letter-spacing:.08em; text-transform:uppercase;
+    display:inline-flex; align-items:center; gap:12px; color:#D9C7A8;
+  }
+  .strip-track span::before{content:'—'; color:var(--ochre);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:88px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); margin-top:14px;}
+  .section-head p{color:#5a4a37; margin-top:14px; font-size:16px;}
+
+  /* ---------- SERVICES ---------- */
+  .services{background:var(--bg-warm); border-bottom:1px solid var(--line);}
+  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .service-card{
+    background:var(--bg-warm); padding:38px 32px; position:relative;
+    transition:background .25s ease;
+  }
+  .service-card:hover{background:var(--paper);}
+  .service-num{font-family:'Space Mono', monospace; font-size:12px; color:var(--ochre-dark); letter-spacing:.06em;}
+  .service-card h3{font-size:23px; margin:16px 0 12px;}
+  .service-card p{font-size:14.5px; color:#5a4a37; margin-bottom:18px;}
+  .service-card ul{list-style:none; font-size:13.5px; color:#6b5a45;}
+  .service-card li{padding:5px 0; border-top:1px dashed var(--line);}
+  .service-card li:first-child{border-top:none;}
+
+  /* ---------- PROCESS ---------- */
+  .process-list{display:grid; grid-template-columns:1fr; gap:0;}
+  .process-row{
+    display:grid; grid-template-columns:90px 1fr 1.2fr; gap:28px; align-items:start;
+    padding:30px 0; border-top:1px solid var(--line);
+  }
+  .process-row:last-child{border-bottom:1px solid var(--line);}
+  .process-row .pn{font-family:'Fraunces', serif; font-size:34px; color:var(--line); font-weight:500;}
+  .process-row h3{font-size:19px; margin-bottom:6px;}
+  .process-row p{font-size:14.5px; color:#5a4a37;}
+
+  /* ---------- REALISATIONS ---------- */
+  .gallery{
+    display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:150px; gap:10px;
+  }
+  .gallery > div{
+    background:linear-gradient(135deg, var(--bg-warm), var(--line));
+    position:relative; overflow:hidden; border:1px solid var(--line);
+  }
+  .gallery > div::after{
+    content:attr(data-tag);
+    position:absolute; left:14px; bottom:12px;
+    font-family:'Space Mono', monospace; font-size:11px; letter-spacing:.05em;
+    color:var(--walnut); background:rgba(250,246,238,.85); padding:4px 9px;
+  }
+  .gallery > div.tall{grid-row:span 2;}
+  .gallery > div.wide{grid-column:span 2;}
+  .gallery-note{
+    margin-top:18px; font-size:13.5px; color:#6b5a45; font-family:'Space Mono', monospace;
+  }
+
+  /* ---------- ZONE ---------- */
+  .zone{background:var(--walnut); color:var(--bg-warm);}
+  .zone .eyebrow{color:#D9A56E;}
+  .zone .eyebrow::before{background:#D9A56E;}
+  .zone h2{color:var(--paper);}
+  .zone-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
+  .zone p{color:#D9C7A8; font-size:15.5px; max-width:48ch;}
+  .zone-map{
+    aspect-ratio:4/3; border:1px solid #5a4630; position:relative;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(217,165,110,.12) 24px),
+      repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(217,165,110,.12) 24px);
+  }
+  .zone-map .pin{
+    position:absolute; width:9px; height:9px; border-radius:50%; background:var(--ochre);
+    box-shadow:0 0 0 5px rgba(181,101,43,.25);
+  }
+  .zone-map .pin.center{width:13px; height:13px; background:#D9A56E;}
+  .zone-map span.label{
+    position:absolute; font-family:'Space Mono', monospace; font-size:10.5px; color:#D9C7A8;
+  }
+
+  /* ---------- TEMOIGNAGES ---------- */
+  .testimonial{
+    border-left:2px solid var(--ochre); padding-left:28px; max-width:680px;
+  }
+  .testimonial p{font-family:'Fraunces', serif; font-style:italic; font-size:22px; color:var(--walnut); line-height:1.5;}
+  .testimonial cite{
+    display:block; margin-top:16px; font-family:'Space Mono', monospace; font-size:12.5px; color:#6b5a45; font-style:normal;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--bg-warm); border-top:1px solid var(--line);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:64px;}
+  .contact-info dl{display:flex; flex-direction:column; gap:22px; margin-top:28px;}
+  .contact-info dt{font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.06em; color:var(--ochre-dark); text-transform:uppercase;}
+  .contact-info dd{font-size:17px; margin-top:4px; color:var(--walnut); font-weight:500;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  label{font-family:'Space Mono', monospace; font-size:11.5px; letter-spacing:.05em; color:#6b5a45; text-transform:uppercase;}
+  input, textarea, select{
+    background:var(--paper); border:1px solid var(--line); padding:13px 14px;
+    font-family:'Work Sans', sans-serif; font-size:15px; color:var(--ink);
+    border-radius:2px; outline:none; transition:border-color .2s ease;
+  }
+  input:focus, textarea:focus, select:focus{border-color:var(--ochre);}
+  textarea{resize:vertical; min-height:100px;}
+  .form-submit{
+    align-self:flex-start; background:var(--walnut); color:var(--paper);
+    font-family:'Space Mono', monospace; font-size:13px; letter-spacing:.03em;
+    padding:14px 28px; border:none; border-radius:2px; cursor:pointer; transition:background .2s ease;
+  }
+  .form-submit:hover{background:var(--ochre-dark);}
+  .form-note{font-size:12.5px; color:#6b5a45; margin-top:4px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--walnut); color:#D9C7A8; padding:40px 0 26px;}
+  .footer-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:24px; padding-bottom:26px; border-bottom:1px solid #5a4630;}
+  .footer-logo{font-family:'Fraunces', serif; font-size:20px; color:var(--paper);}
+  .footer-links{display:flex; gap:28px; font-size:13.5px;}
+  .footer-bottom{padding-top:22px; display:flex; justify-content:space-between; font-family:'Space Mono', monospace; font-size:11.5px; color:#8a7860; flex-wrap:wrap; gap:10px;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr; gap:40px;}
+    .hero{padding-top:40px;}
+    .service-grid{grid-template-columns:1fr;}
+    .process-row{grid-template-columns:50px 1fr; }
+    .process-row > p{grid-column:2/3;}
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .zone-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .footer-top, .footer-bottom{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">CF CRÉATION <span>MENUISERIE</span></div>
+    <div class="navlinks">
+      <a href="#services">Prestations</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#process">Méthode</a>
+      <a href="#zone">Zone</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Devis gratuit</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Menuiserie extérieure sur mesure</p>
+      <h1>Le bois se travaille,<br>l'extérieur <em>se façonne</em>.</h1>
+      <p class="lead">CF Création conçoit et pose des pergolas et des terrasses sur mesure, pensées pour durer. Du premier trait au dernier assemblage, chaque pièce est ajustée à votre maison, votre terrain et vos usages.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Demander un devis →</a>
+        <a href="tel:0673502259" class="btn btn-ghost">06 73 50 22 59</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>15+</b><span>ANS DE MÉTIER</span></div>
+        <div><b>100%</b><span>SUR MESURE</span></div>
+        <div><b>1</b><span>ARTISAN, DE A À Z</span></div>
+      </div>
+    </div>
+    <div class="joint-figure">
+      <svg id="joint-svg" viewBox="0 0 360 320" xmlns="http://www.w3.org/2000/svg">
+        <line class="grainline" x1="20" y1="60" x2="340" y2="60"/>
+        <line class="grainline" x1="20" y1="80" x2="340" y2="80"/>
+        <line class="grainline" x1="20" y1="100" x2="340" y2="100"/>
+        <!-- mortise block -->
+        <rect x="60" y="150" width="240" height="120" fill="none" stroke="#3B2A1E" stroke-width="2"/>
+        <rect x="150" y="150" width="60" height="46" fill="#EFE6D8" stroke="#3B2A1E" stroke-width="2"/>
+        <line class="grainline" x1="60" y1="230" x2="300" y2="230"/>
+        <line class="grainline" x1="60" y1="250" x2="300" y2="250"/>
+        <!-- tenon piece, animates down into mortise -->
+        <g class="tenon">
+          <rect x="150" y="60" width="60" height="136" fill="#B5652B" stroke="#3B2A1E" stroke-width="2"/>
+          <rect x="100" y="60" width="50" height="60" fill="#EFE6D8" stroke="#3B2A1E" stroke-width="2"/>
+          <rect x="210" y="60" width="50" height="60" fill="#EFE6D8" stroke="#3B2A1E" stroke-width="2"/>
+        </g>
+      </svg>
+      <p class="joint-caption">ASSEMBLAGE TENON-MORTAISE — LA BASE DU MÉTIER</p>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Pergolas bois</span><span>Pergolas aluminium</span><span>Terrasses bois</span><span>Terrasses composite</span><span>Devis gratuit</span><span>Conception sur mesure</span>
+    <span>Pergolas bois</span><span>Pergolas aluminium</span><span>Terrasses bois</span><span>Terrasses composite</span><span>Devis gratuit</span><span>Conception sur mesure</span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Prestations</p>
+      <h2>Deux savoir-faire, un même souci du détail</h2>
+      <p>Chaque projet commence par une visite sur place et se termine par une pose soignée. Entre les deux : du dessin, du bon bois, et de la précision.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="service-grid">
+      <div class="service-card">
+        <span class="service-num">01 — PERGOLAS</span>
+        <h3>Pergolas bois &amp; aluminium</h3>
+        <p>Structures autoportées ou adossées, dessinées selon l'exposition et l'usage de votre extérieur.</p>
+        <ul>
+          <li>Bois massif (chêne, douglas, pin traité)</li>
+          <li>Aluminium, lames orientables</li>
+          <li>Toile, canisses ou toit polycarbonate</li>
+          <li>Éclairage et brise-vue intégrés</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-num">02 — TERRASSES</span>
+        <h3>Terrasses bois &amp; composite</h3>
+        <p>Pose de lames sur plots ou lambourdes, avec structure adaptée au terrain et au drainage.</p>
+        <ul>
+          <li>Bois exotique ou résineux traité classe 4</li>
+          <li>Lames composite faible entretien</li>
+          <li>Terrasses suspendues ou de plain-pied</li>
+          <li>Habillage de piscine et margelles</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <span class="service-num">03 — SUR MESURE</span>
+        <h3>Menuiserie extérieure</h3>
+        <p>Un projet plus spécifique ? Carports, abris de jardin, clôtures et brise-vues s'étudient au cas par cas.</p>
+        <ul>
+          <li>Étude et plans personnalisés</li>
+          <li>Conseil essences et finitions</li>
+          <li>Rénovation d'ouvrages existants</li>
+          <li>Entretien et réparation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Méthode</p>
+      <h2>De la prise de mesure à la dernière vis</h2>
+    </div>
+    <div class="process-list reveal">
+      <div class="process-row">
+        <div class="pn">01</div>
+        <h3>Visite &amp; prise de mesures</h3>
+        <p>Un échange sur place pour comprendre le terrain, l'exposition et vos envies, puis prise de cotes précises.</p>
+      </div>
+      <div class="process-row">
+        <div class="pn">02</div>
+        <h3>Devis &amp; plan détaillé</h3>
+        <p>Un devis clair, chiffré poste par poste, accompagné d'un plan pour visualiser le résultat avant de commencer.</p>
+      </div>
+      <div class="process-row">
+        <div class="pn">03</div>
+        <h3>Fabrication</h3>
+        <p>Découpe et préparation des pièces en atelier, avec des matériaux choisis pour tenir dans la durée.</p>
+      </div>
+      <div class="process-row">
+        <div class="pn">04</div>
+        <h3>Pose &amp; finitions</h3>
+        <p>Installation soignée sur site, réglages au millimètre et nettoyage du chantier une fois le travail terminé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realisations" style="background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Réalisations</p>
+      <h2>Quelques chantiers récents</h2>
+      <p>Espace réservé pour vos photos de chantier — chaque bloc peut accueillir une image avant/après ou un détail de finition.</p>
+    </div>
+    <div class="gallery reveal">
+      <div class="tall" data-tag="Pergola bois — Terrasse"></div>
+      <div class="wide" data-tag="Terrasse composite"></div>
+      <div data-tag="Pergola alu"></div>
+      <div data-tag="Détail assemblage"></div>
+      <div class="wide" data-tag="Terrasse piscine"></div>
+      <div class="tall" data-tag="Pergola bioclimatique"></div>
+      <div data-tag="Finition bois"></div>
+    </div>
+    <p class="gallery-note">→ envoyez vos photos et je les intègre à la place de ces blocs.</p>
+  </div>
+</section>
+
+<section class="zone" id="zone">
+  <div class="wrap zone-grid">
+    <div class="reveal">
+      <p class="eyebrow">Zone d'intervention</p>
+      <h2>Un artisan qui se déplace chez vous</h2>
+      <p>Basé à Nantes, j'interviens dans toute la région Pays de la Loire pour vos devis et poses de pergolas et terrasses.</p>
+      <div class="hero-ctas" style="margin-top:28px;">
+        <a href="tel:0673502259" class="btn btn-primary">06 73 50 22 59</a>
+      </div>
+    </div>
+    <div class="zone-map reveal">
+      <div class="pin center" style="top:46%; left:48%;"></div>
+      <div class="pin" style="top:20%; left:25%;"></div>
+      <div class="pin" style="top:65%; left:20%;"></div>
+      <div class="pin" style="top:30%; left:75%;"></div>
+      <div class="pin" style="top:75%; left:70%;"></div>
+      <span class="label" style="top:50%; left:52%;">NANTES</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Avis clients</p>
+    </div>
+    <div class="testimonial reveal">
+      <p>« Un espace réservé à votre premier retour client — le témoignage le plus parlant sur la qualité de pose et le respect des délais. »</p>
+      <cite>— Nom du client, ville — à remplacer par un vrai avis</cite>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <p class="eyebrow">Contact</p>
+      <h2>Parlons de votre projet</h2>
+      <p style="margin-top:14px; color:#5a4a37; max-width:42ch;">Décrivez votre terrain, vos envies et vos délais : je reviens vers vous avec un premier avis et un rendez-vous pour prendre les mesures.</p>
+      <dl>
+        <div>
+          <dt>Téléphone</dt>
+          <dd><a href="tel:0673502259">06 73 50 22 59</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd>[votre@email.fr]</dd>
+        </div>
+        <div>
+          <dt>Zone d'intervention</dt>
+          <dd>Nantes &amp; Pays de la Loire</dd>
+        </div>
+        <div>
+          <dt>Horaires</dt>
+          <dd>Lun–Ven, 8h–18h</dd>
+        </div>
+      </dl>
+    </div>
+    <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('form-ok').style.display='block';">
+      <div class="field">
+        <label for="nom">Nom</label>
+        <input id="nom" type="text" placeholder="Votre nom" required>
+      </div>
+      <div class="field">
+        <label for="tel">Téléphone</label>
+        <input id="tel" type="tel" placeholder="06 00 00 00 00" required>
+      </div>
+      <div class="field">
+        <label for="type">Type de projet</label>
+        <select id="type">
+          <option>Pergola</option>
+          <option>Terrasse</option>
+          <option>Les deux</option>
+          <option>Autre projet</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="msg">Votre projet</label>
+        <textarea id="msg" placeholder="Décrivez votre terrain, la surface approximative, vos envies..."></textarea>
+      </div>
+      <button class="form-submit" type="submit">Envoyer la demande</button>
+      <p class="form-note" id="form-ok" style="display:none; color:var(--moss);">Demande enregistrée — formulaire à connecter à votre email pour recevoir les messages.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">CF Création</div>
+      <div class="footer-links">
+        <a href="#services">Prestations</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#zone">Zone</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CF Création — Menuiserie extérieure</span>
+      <span>SIRET [à compléter] — Artisan menuisier</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Joint assembly animation on load
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('joint-svg').classList.add('assembled'), 300);
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.15});
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
